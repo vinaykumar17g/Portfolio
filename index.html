@@ -863,6 +863,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 84px;
+      }
+
+      [id] {
+        scroll-margin-top: 84px;
       }
 
       body {
@@ -11672,6 +11677,15 @@ Error generating stack: ` +
             href: "https://medshop-frontend-pi.vercel.app/",
           },
           {
+            emoji: "💸",
+            title: "Money Manager",
+            desc: "An expense tracking app that analyzes where your money goes, presents spending analytics, and provides remarks to help you understand your habits.",
+            tags: ["Android", "Money Tracking", "Analytics"],
+            href: "money-manager.apk",
+            cta: "Download Demo APK",
+            download: true,
+          },
+          {
             emoji: "📝",
             title: "Online Exam App",
             desc: "An Android online examination application for taking and managing exams digitally.",
@@ -11861,7 +11875,7 @@ Error generating stack: ` +
                 k = "about";
               (g.forEach((_) => {
                 let T = document.getElementById(_);
-                if (T && window.scrollY >= T.offsetTop - 180) k = _;
+                if (T && T.getBoundingClientRect().top <= 180) k = _;
               }),
                 r(k));
             };
@@ -11871,11 +11885,15 @@ Error generating stack: ` +
             );
           }, []));
         let E = (p, g) => {
-            (p.preventDefault(),
-              t(!1),
-              document
-                .querySelector(g)
-                ?.scrollIntoView({ behavior: "smooth", block: "start" }));
+            (p.preventDefault(), t(!1));
+            let target = document.querySelector(g);
+            if (!target) return;
+            let nav = document.querySelector(".top-nav"),
+              offset = nav ? nav.getBoundingClientRect().height + 16 : 16,
+              top =
+                target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+            history.replaceState(null, "", g);
           },
           V = async (p) => {
             (p.preventDefault(), w(!0), y(""));
@@ -12293,17 +12311,18 @@ Error generating stack: ` +
                                     ),
                                   ),
                                 }),
-                                p.href && P("a", {
-                                  className: "project-link",
-                                  href: p.href,
-                                  download: p.download || void 0,
-                                  target: "_blank",
-                                  rel: "noopener",
-                                  children: [
-                                    p.cta || "View Project ",
-                                    m(mn, { size: 16 }),
-                                  ],
-                                }),
+                                p.href &&
+                                  P("a", {
+                                    className: "project-link",
+                                    href: p.href,
+                                    download: p.download || void 0,
+                                    target: "_blank",
+                                    rel: "noopener",
+                                    children: [
+                                      p.cta || "View Project ",
+                                      m(mn, { size: 16 }),
+                                    ],
+                                  }),
                               ],
                             },
                             p.title,
